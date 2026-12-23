@@ -1,0 +1,23 @@
+{
+  "name": "منصة العلوم التفاعلية - الصف الثاني الإعدادي",
+  "short_name": "علوم ٢ إعدادي",
+  "description": "منصة تفاعلية شاملة لمنهج العلوم الصف الثاني الإعدادي الترم الأول - إهداء من هاني عيد إلى ملك هاني",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#070C18",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
