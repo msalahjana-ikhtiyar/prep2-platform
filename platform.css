@@ -67,7 +67,7 @@ body.tv-mode .platform-bar:focus-within{ opacity:1; }
   .platform-bar .p2-label{ display:none; }
   .platform-bar button,
   .platform-bar a{ padding:10px 12px; font-size:.9rem; }
-  .platform-bar .p2-fs{ min-width:auto; }
+  .platform-bar .p2-fs{ display:none; }
 }
 
 /* ===== مؤشر التركيز (مهم للريموت) ===== */
