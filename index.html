@@ -826,6 +826,35 @@ body.launching .app-shell, body.launching .sidebar-overlay { display: none !impo
   .lt-num { top: 50%; transform: translateY(-50%); left: 10px; font-size: 0.65rem; }
   .lt-ded { font-size: clamp(0.9rem, 4.1vw, 1.25rem); }
 }
+
+/* زر وضع التليفزيون على شاشة الدخول (نفس زر ملف العلوم) */
+.lt-tvbtn {
+  position: absolute; z-index: 5;
+  top: clamp(8px, 1.2vh, 16px); left: clamp(8px, 1vw, 16px);
+}
+/* وضع التليفزيون: عرض أفقي دايمًا — خمس بلاطات في صف واحد مهما كان عرض الشاشة */
+body.tv-mode .lt-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  height: clamp(150px, 30vh, 340px);
+  gap: clamp(6px, 0.9vw, 16px);
+}
+body.tv-mode .lt {
+  flex-direction: column; align-items: flex-start; justify-content: space-between;
+  gap: 0; padding: clamp(8px, 1vw, 18px);
+}
+body.tv-mode .lt-emoji { font-size: clamp(1.1rem, 0.9vw + 1.6vh, 2.8rem); }
+body.tv-mode .lt-name { font-size: clamp(0.62rem, 0.65vw + 0.75vh, 1.55rem); line-height: 1.15; }
+body.tv-mode .lt-meta { font-size: clamp(0.5rem, 0.4vw + 0.32vh, 0.9rem); }
+body.tv-mode .lt-num { top: clamp(4px, 0.7vh, 10px); left: clamp(6px, 0.7vw, 14px); transform: none; font-size: clamp(0.5rem, 0.45vw + 0.25vh, 0.85rem); }
+@media (max-width: 620px) {
+  body.tv-mode .lt-meta { display: none; }
+  body.tv-mode .lt-emoji { font-size: 1.05rem; }
+  body.tv-mode .lt-name { font-size: 0.62rem; }
+  body.tv-mode .lt { padding: 6px 7px; border-radius: 8px; }
+  body.tv-mode .lt-num { display: none; }
+  body.tv-mode .lt-ded { font-size: clamp(0.7rem, 3.2vw, 0.95rem); }
+}
 </style>
 </head>
 <body>
@@ -994,7 +1023,7 @@ let state = {
   practiceBoardIdx: 0,
   essayCardMode: false,
   essayCardIdx: 0,
-  tvMode: false,
+  tvMode: true,
   darkMode: false,
   fontScaleIdx: 0,
   mistakeFilterLesson: "all",
@@ -1021,6 +1050,7 @@ function loadState() {
       const s = JSON.parse(raw);
       state.subjectId = SUBJECTS.some(x => x.id === s.subjectId) ? s.subjectId : "science";
       state.darkMode = !!s.darkMode;
+      state.tvMode = (s.tvMode === undefined) ? true : !!s.tvMode;
       state.fontScaleIdx = Number.isInteger(s.fontScaleIdx) ? Math.max(0, Math.min(FONT_SCALES.length - 1, s.fontScaleIdx)) : 0;
       state.points = Number(s.points) || 0;
       state.completedLessons = Array.isArray(s.completedLessons) ? s.completedLessons : [];
@@ -1049,6 +1079,7 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       subjectId: state.subjectId,
       darkMode: state.darkMode,
+      tvMode: state.tvMode,
       fontScaleIdx: state.fontScaleIdx,
       points: state.points,
       completedLessons: state.completedLessons,
@@ -2334,6 +2365,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     '<div class="lt-bg" aria-hidden="true"></div>' +
     '<div class="lt-scrim-top" aria-hidden="true"></div>' +
     '<div class="lt-scrim-bottom" aria-hidden="true"></div>' +
+    '<button type="button" class="icon-btn tv-btn lt-tvbtn" id="ltTvBtn" title="تفعيل وضع التليفزيون وملء الشاشة الأفقي">📺 <span class="hide-sm">وضع التليفزيون</span></button>' +
     '<div class="lt-head"><div class="lt-ded-wrap">' +
       '<div class="lt-portrait" aria-hidden="true"></div>' +
       '<div class="lt-ded">إهداء من بابا هاني عيد إلى ملك هاني</div>' +
@@ -2352,6 +2384,43 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     activateSubject(id);
     try { if (document.activeElement) document.activeElement.blur(); } catch (e) {}
   }
+
+  var tvBtnEl = box.querySelector("#ltTvBtn");
+
+  function syncTvBtn() {
+    if (!tvBtnEl) return;
+    tvBtnEl.classList.toggle("active", !!state.tvMode);
+    tvBtnEl.innerHTML = state.tvMode
+      ? '✕ <span class="hide-sm">إنهاء وضع التليفزيون</span>'
+      : '📺 <span class="hide-sm">وضع التليفزيون</span>';
+  }
+  syncTvBtn();
+
+  if (tvBtnEl) {
+    tvBtnEl.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var r = toggleTvMode();
+      if (r && r.then) r.then(syncTvBtn, syncTvBtn); else syncTvBtn();
+      window.setTimeout(syncTvBtn, 120);
+    });
+  }
+
+  /* أول لمسة على الشاشة تطلب ملء الشاشة لو وضع التليفزيون شغال (زي ملف العلوم) */
+  var fsAsked = false;
+  function askFullscreen(e) {
+    if (fsAsked) return;
+    if (e && e.target && e.target.closest && e.target.closest("#ltTvBtn")) return;
+    fsAsked = true;
+    if (!state.tvMode) return;
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      var el = document.documentElement;
+      if (el.requestFullscreen) { var pr = el.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {}); }
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } catch (err) {}
+  }
+  box.addEventListener("click", askFullscreen, true);
 
   box.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-launch]") : null;
