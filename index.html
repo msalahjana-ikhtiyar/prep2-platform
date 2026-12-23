@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة الصف الثاني الإعدادي — كل كتب المواد</title>
+<meta name="description" content="منصة الصف الثاني الإعدادي: كتب المواد الدراسية الخمسة للعام الدراسي ٢٠٢٦ / ٢٠٢٧، كل مادة لها صفحتها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#F7F3EA;
+    --canvas-2:#EFE8D9;
+    --paper:#FFFFFF;
+    --navy:#0E2438;
+    --navy-deep:#081724;
+    --navy-soft:#1B3A56;
+    --gold:#C3A05C;
+    --gold-soft:#E7D3A8;
+    --gold-deep:#A2813F;
+    --ink:#16222E;
+    --muted:#5B6B7A;
+    --line:rgba(14,36,56,.10);
+    --shadow:0 1px 2px rgba(8,23,36,.04), 0 10px 30px -18px rgba(8,23,36,.35);
+    --shadow-hover:0 2px 4px rgba(8,23,36,.06), 0 22px 48px -24px rgba(8,23,36,.45);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight:400;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ===== الشريط العلوي (شعار صغير) ===== */
+  .topbar{
+    background:var(--navy);
+    border-bottom:1px solid rgba(195,160,92,.45);
+  }
+  .topbar-in{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;min-height:64px;padding-top:10px;padding-bottom:10px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+    background:linear-gradient(160deg,#14314A,#081724);
+    border:1px solid rgba(195,160,92,.55);
+    display:grid;place-items:center;
+  }
+  .brand-mark svg{width:21px;height:21px;display:block}
+  .brand-name{
+    color:#F6F1E6;font-weight:700;font-size:16px;line-height:1.35;
+    letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand-name small{
+    display:block;color:var(--gold-soft);font-weight:500;font-size:11.5px;letter-spacing:.4px;
+  }
+  .topbar-year{
+    color:var(--gold-soft);font-size:12.5px;font-weight:500;letter-spacing:.3px;
+    border:1px solid rgba(195,160,92,.38);border-radius:999px;padding:5px 12px;white-space:nowrap;
+  }
+
+  /* ===== الواجهة ===== */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 90% at 78% -10%, rgba(195,160,92,.20), rgba(195,160,92,0) 58%),
+      radial-gradient(90% 80% at 12% 0%, rgba(27,58,86,.10), rgba(27,58,86,0) 60%);
+  }
+  .hero-pattern{
+    position:absolute;inset:0;pointer-events:none;opacity:.055;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%230E2438' stroke-width='1.1'><path d='M60 6 L114 60 L60 114 L6 60 Z'/><path d='M60 24 L96 60 L60 96 L24 60 Z'/><circle cx='60' cy='60' r='10'/></g></svg>");
+    background-size:120px 120px;
+  }
+  .hero-in{position:relative;padding:44px 0 40px;text-align:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    color:var(--gold-deep);font-size:12.5px;font-weight:600;letter-spacing:.6px;
+    background:rgba(195,160,92,.12);border:1px solid rgba(195,160,92,.35);
+    border-radius:999px;padding:6px 14px;margin:0 0 20px;
+  }
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold-deep);display:inline-block}
+  h1{
+    margin:0 auto;max-width:15ch;
+    font-weight:900;font-size:clamp(2rem,7.4vw,3.9rem);line-height:1.25;
+    color:var(--navy);letter-spacing:-.2px;
+  }
+  h1 .gold{color:var(--gold-deep);white-space:nowrap}
+  .rule{
+    width:74px;height:3px;border-radius:3px;margin:22px auto 20px;
+    background:linear-gradient(90deg,var(--gold-soft),var(--gold),var(--gold-soft));
+  }
+  .lede{
+    margin:0 auto;max-width:46ch;color:var(--muted);
+    font-size:clamp(15px,4.1vw,17.5px);line-height:1.95;font-weight:400;
+  }
+  .chips{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0;padding:0;list-style:none;
+  }
+  .chips li{
+    font-size:12.5px;font-weight:600;color:var(--navy-soft);
+    background:rgba(255,255,255,.72);border:1px solid var(--line);
+    border-radius:999px;padding:6px 13px;
+  }
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;margin-top:26px;
+    background:var(--navy);color:#F8F4EA;font-weight:700;font-size:15px;
+    padding:13px 26px;border-radius:999px;
+    box-shadow:0 12px 26px -14px rgba(8,23,36,.75);
+    border:1px solid rgba(195,160,92,.5);
+  }
+  .cta svg{width:16px;height:16px}
+  .cta:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* ===== شبكة المواد ===== */
+  .subjects{padding:44px 0 12px}
+  .sec-head{text-align:center;margin-bottom:26px}
+  .sec-kicker{
+    color:var(--gold-deep);font-size:12px;font-weight:700;letter-spacing:1.4px;margin:0 0 8px;
+  }
+  h2{
+    margin:0;color:var(--navy);font-weight:900;font-size:clamp(1.4rem,5vw,2rem);line-height:1.4;
+  }
+  .sec-sub{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .grid{
+    display:grid;gap:16px;grid-template-columns:1fr;
+  }
+  @media (min-width:700px){ .grid{grid-template-columns:repeat(2,1fr);gap:18px} }
+  @media (min-width:1000px){ .grid{grid-template-columns:repeat(3,1fr);gap:20px} }
+
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px 18px;box-shadow:var(--shadow);
+    transition:box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--gold),var(--gold-soft));opacity:0;transition:opacity .18s ease;
+  }
+  .card:hover{box-shadow:var(--shadow-hover);border-color:rgba(195,160,92,.55);transform:translateY(-2px)}
+  .card:hover::after{opacity:1}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .icon{
+    width:52px;height:52px;flex:0 0 52px;border-radius:14px;
+    background:linear-gradient(160deg,#12304A,#081724);
+    border:1px solid rgba(195,160,92,.45);
+    display:grid;place-items:center;
+  }
+  .icon svg{width:26px;height:26px;display:block}
+  .num{
+    font-weight:700;font-size:13px;color:var(--gold-deep);
+    letter-spacing:1px;font-variant-numeric:tabular-nums;
+    border:1px solid rgba(195,160,92,.4);border-radius:8px;padding:2px 8px;background:rgba(195,160,92,.08);
+  }
+  .card h3{
+    margin:16px 0 4px;color:var(--navy);font-weight:800;
+    font-size:19.5px;line-height:1.5;
+  }
+  .card .tag{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .card-foot{
+    margin-top:16px;padding-top:13px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .card-foot span{font-size:13px;font-weight:700;color:var(--navy-soft)}
+  .card-foot .arrow{
+    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(195,160,92,.12);border:1px solid rgba(195,160,92,.35);
+    transition:background .18s ease;
+  }
+  .card:hover .card-foot .arrow{background:rgba(195,160,92,.26)}
+  .card-foot .arrow svg{width:14px;height:14px}
+
+  /* ===== التذييل ===== */
+  footer{
+    margin-top:40px;background:var(--navy-deep);color:#C8D2DC;
+    border-top:1px solid rgba(195,160,92,.45);
+  }
+  .foot-in{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px;padding:22px 0;font-size:12.5px;
+  }
+  .foot-in .name{color:#F4EFE4;font-weight:700}
+  .foot-in .gold{color:var(--gold-soft)}
+
+  /* ===== تنبيه صغير عند الضغط على مادة ===== */
+  .toast{
+    position:fixed;inset-inline:16px;bottom:20px;z-index:50;
+    max-width:420px;margin-inline:auto;
+    background:var(--navy);color:#F6F1E6;border:1px solid rgba(195,160,92,.55);
+    border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:600;text-align:center;
+    box-shadow:0 18px 40px -20px rgba(0,0,0,.7);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease;
+  }
+  .toast.on{opacity:1;transform:translateY(0)}
+
+  @media (max-width:560px){
+    .topbar-in{min-height:58px;gap:10px;padding-top:9px;padding-bottom:9px}
+    .brand-mark{width:34px;height:34px;flex-basis:34px;border-radius:10px}
+    .brand-name{font-size:15px;letter-spacing:0}
+    .brand-name small{font-size:10.5px}
+    .topbar-year{font-size:11.5px;padding:4px 9px}
+    .hero-in{padding:28px 0 26px}
+    .eyebrow{font-size:11.5px;padding:5px 11px;margin-bottom:15px}
+    h1{font-size:clamp(1.75rem,8.1vw,2.1rem);line-height:1.3;max-width:13ch}
+    .rule{margin:16px auto 14px}
+    .lede{font-size:14.5px;line-height:1.85}
+    .chips{margin-top:18px;gap:7px}
+    .chips li{font-size:11.5px;padding:5px 11px}
+    .cta{margin-top:20px;padding:12px 22px;font-size:14.5px}
+    .subjects{padding:30px 0 10px}
+    .sec-head{margin-bottom:18px}
+    .sec-sub{margin-top:5px;font-size:13px}
+  }
+  @media (max-width:400px){ .brand-name small{display:none} }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ الشريط العلوي ============ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E7D3A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6.5c-1.6-1.3-3.8-2-6.2-2H4v13h1.8c2.4 0 4.6.7 6.2 2 1.6-1.3 3.8-2 6.2-2H20v-13h-1.8c-2.4 0-4.6.7-6.2 2Z"/>
+          <path d="M12 6.5v13"/>
+        </svg>
+      </span>
+      <div class="brand-name">
+        منصة الصف الثاني الإعدادي
+        <small>كل الكتب في مكان واحد</small>
+      </div>
+    </div>
+    <div class="topbar-year">٢٠٢٦ / ٢٠٢٧</div>
+  </div>
+</header>
+
+<!-- ============ الواجهة ============ -->
+<section class="hero">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow"><span class="dot"></span> الفصل الدراسي الأول — كتب وزارة التربية والتعليم</p>
+    <h1>كل مواد <span class="gold">تانية إعدادي</span> في منصة واحدة</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">
+      خمس مواد، وكل مادة لها كتابها وصفحتها الخاصة. اختار المادة اللي عايزها من تحت،
+      وهتلاقي الكتاب والشرح كله في صفحتها على طول.
+    </p>
+    <ul class="chips">
+      <li>٥ مواد دراسية</li>
+      <li>كتب الوزارة الرسمية</li>
+      <li>العام الدراسي ٢٠٢٦ / ٢٠٢٧</li>
+    </ul>
+    <a class="cta" href="#subjects">
+      اختار مادتك
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M6 13l6 6 6-6"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ المواد ============ -->
+<main class="subjects" id="subjects">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">المواد الدراسية</p>
+      <h2>افتح أي مادة تبدأ منها</h2>
+      <p class="sec-sub">اضغط على المادة تفتح صفحتها.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- ===================== ٠١ اللغة العربية =====================
+           PLACEHOLDER: صفحة المادة لسه بتتحدد. لما تجهز، بدّل href="#"
+           بمسار الصفحة، مثال: href="arabic.html" — وامسح data-placeholder. -->
+      <a class="card" href="#" data-subject="arabic" data-placeholder="arabic">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E7D3A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15.5 3.5 20.5 8.5 9.8 19.2l-5.6 1.1 1.1-5.6L15.5 3.5Z"/>
+              <path d="m13.2 5.8 5 5"/>
+            </svg>
+          </span>
+          <span class="num">٠١</span>
+        </div>
+        <h3>اللغة العربية</h3>
+        <p class="tag">قراءة ونصوص ونحو</p>
+        <div class="card-foot">
+          <span>افتح المادة</span>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A2813F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- ===================== ٠٢ الدراسات الاجتماعية =====================
+           PLACEHOLDER: href للصفحة لسه مكان مؤقت. -->
+      <a class="card" href="#" data-subject="social" data-placeholder="social">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E7D3A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8.5"/>
+              <path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5s1.2-6.1 3.6-8.5Z"/>
+            </svg>
+          </span>
+          <span class="num">٠٢</span>
+        </div>
+        <h3>الدراسات الاجتماعية</h3>
+        <p class="tag">تاريخ وجغرافيا</p>
+        <div class="card-foot">
+          <span>افتح المادة</span>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A2813F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- ===================== ٠٣ الرياضيات =====================
+           PLACEHOLDER: href للصفحة لسه مكان مؤقت. -->
+      <a class="card" href="#" data-subject="math" data-placeholder="math">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E7D3A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.2 21 19.5H3L12 3.2Z"/>
+              <path d="M7.4 13.5h9.2M12 9.6v7.4"/>
+            </svg>
+          </span>
+          <span class="num">٠٣</span>
+        </div>
+        <h3>الرياضيات</h3>
+        <p class="tag">جبر وهندسة</p>
+        <div class="card-foot">
+          <span>افتح المادة</span>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A2813F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- ===================== ٠٤ العلوم =====================
+           PLACEHOLDER: href للصفحة لسه مكان مؤقت. -->
+      <a class="card" href="#" data-subject="science" data-placeholder="science">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E7D3A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 3h4M11 3v6.2L5.4 18a2 2 0 0 0 1.7 3h9.8a2 2 0 0 0 1.7-3L13 9.2V3"/>
+              <path d="M7.6 14.5h8.8"/>
+            </svg>
+          </span>
+          <span class="num">٠٤</span>
+        </div>
+        <h3>العلوم</h3>
+        <p class="tag">أحياء وكيمياء وفيزياء</p>
+        <div class="card-foot">
+          <span>افتح المادة</span>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A2813F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- ===================== ٠٥ اللغة الإنجليزية =====================
+           PLACEHOLDER: href للصفحة لسه مكان مؤقت. -->
+      <a class="card" href="#" data-subject="english" data-placeholder="english">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E7D3A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 5.5h9a3 3 0 0 1 3 3v10a2.4 2.4 0 0 0-2.4-2.4H4.5v-10.6Z"/>
+              <path d="M19.5 5.5h-1.2M19.5 5.5v10.6h-1.2"/>
+              <path d="M7.4 9.6h5.6M7.4 12.4h3.6"/>
+            </svg>
+          </span>
+          <span class="num">٠٥</span>
+        </div>
+        <h3>اللغة الإنجليزية</h3>
+        <p class="tag">English — reading &amp; grammar</p>
+        <div class="card-foot">
+          <span>افتح المادة</span>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A2813F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="name">منصة الصف الثاني الإعدادي</div>
+    <div>كتب وزارة التربية والتعليم · <span class="gold">الفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // الروابط لسه مكان مؤقت لحد ما صفحات المواد تجهز.
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer = null;
+    document.querySelectorAll('a.card[data-placeholder]').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (card.getAttribute('href') === '#') {
+          e.preventDefault();
+          toast.textContent = 'صفحة «' + card.querySelector('h3').textContent.trim() + '» جاهزة قريبًا';
+          toast.classList.add('on');
+          clearTimeout(timer);
+          timer = setTimeout(function () { toast.classList.remove('on'); }, 2600);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
