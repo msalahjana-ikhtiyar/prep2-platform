@@ -772,8 +772,10 @@ const APP_DATA = {"units": [{"id": "u1", "number": "الوحدة الأولى", 
 
 // ===== المواد الخمسة: كل مادة ليها بياناتها بنفس شكل بيانات العلوم =====
 const EMPTY_DATA = () => ({ units: [], lessons: [], exams: [], glossary: [] });
+// نحتفظ ببيانات العلوم الأصلية قبل أي تبديل، عشان التبديل ما يمسحهاش
+const SCIENCE_DATA = { units: APP_DATA.units, lessons: APP_DATA.lessons, exams: APP_DATA.exams, glossary: APP_DATA.glossary };
 const SUBJECTS = [
-  { id: "science", name: "العلوم", emoji: "🔬", desc: "أحياء وكيمياء وفيزياء", data: APP_DATA },
+  { id: "science", name: "العلوم", emoji: "🔬", desc: "أحياء وكيمياء وفيزياء", data: SCIENCE_DATA },
   { id: "arabic",  name: "اللغة العربية", emoji: "📖", desc: "قراءة ونصوص ونحو وتعبير", data: EMPTY_DATA() },
   { id: "social",  name: "الدراسات الاجتماعية", emoji: "🌍", desc: "تاريخ وجغرافيا وحضارة", data: EMPTY_DATA() },
   { id: "math",    name: "الرياضيات", emoji: "📐", desc: "جبر وهندسة وحساب", data: EMPTY_DATA() },
