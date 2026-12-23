@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="platform.css">
+<link rel="manifest" href="manifest-platform.json">
+<link rel="icon" type="image/svg+xml" href="icon-platform.svg">
+<meta name="theme-color" content="#0E2438">
 <style>
   :root{
     --canvas:#F7F3EA;
@@ -25,9 +29,42 @@
     --shadow:0 1px 2px rgba(8,23,36,.04), 0 10px 30px -18px rgba(8,23,36,.35);
     --shadow-hover:0 2px 4px rgba(8,23,36,.06), 0 22px 48px -24px rgba(8,23,36,.45);
     --radius:18px;
+    --heading:#0E2438;
+    --band:#0E2438;
+    --font-scale:1;
   }
+
+  /* ===== الوضع الليلي ===== */
+  body.dark{
+    --canvas:#0B1622;
+    --canvas-2:#0E1C2B;
+    --paper:#12212F;
+    --ink:#E7EDF4;
+    --muted:#9DAEBF;
+    --heading:#F2EDE2;
+    --band:#071320;
+    --navy-soft:#BFD0E0;
+    --line:rgba(255,255,255,.10);
+    --gold:#D2AF66;
+    --gold-soft:#E9D6A9;
+    --gold-deep:#D9B972;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+    --shadow-hover:0 2px 6px rgba(0,0,0,.45), 0 22px 48px -24px rgba(0,0,0,.9);
+  }
+  body.dark .chips li{background:rgba(255,255,255,.06)}
+  body.dark .eyebrow{background:rgba(210,175,102,.14)}
+  body.dark .icon{background:linear-gradient(160deg,#17334c,#0a1a27)}
+  body.dark .cta{background:var(--gold);color:#0B1622;border-color:var(--gold)}
+  body.dark .toast{background:#0A1826;color:#F6F1E6}
+  body.dark .num{background:rgba(210,175,102,.12)}
+
+  /* ===== وضع التليفزيون ===== */
+  body.tv-mode .wrap{max-width:1400px}
+  body.tv-mode .hero-pattern{opacity:.04}
+  body.tv-mode .hero-in{padding:40px 0 34px}
+  body.tv-mode .grid{gap:22px}
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;font-size:calc(16px * var(--font-scale,1))}
   body{
     margin:0;
     background:var(--canvas);
@@ -42,7 +79,7 @@
 
   /* ===== الشريط العلوي (شعار صغير) ===== */
   .topbar{
-    background:var(--navy);
+    background:var(--band);
     border-bottom:1px solid rgba(195,160,92,.45);
   }
   .topbar-in{
@@ -58,14 +95,14 @@
   }
   .brand-mark svg{width:21px;height:21px;display:block}
   .brand-name{
-    color:#F6F1E6;font-weight:700;font-size:16px;line-height:1.35;
+    color:#F6F1E6;font-weight:700;font-size:1rem;line-height:1.35;
     letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .brand-name small{
-    display:block;color:var(--gold-soft);font-weight:500;font-size:11.5px;letter-spacing:.4px;
+    display:block;color:var(--gold-soft);font-weight:500;font-size:0.7188rem;letter-spacing:.4px;
   }
   .topbar-year{
-    color:var(--gold-soft);font-size:12.5px;font-weight:500;letter-spacing:.3px;
+    color:var(--gold-soft);font-size:0.7812rem;font-weight:500;letter-spacing:.3px;
     border:1px solid rgba(195,160,92,.38);border-radius:999px;padding:5px 12px;white-space:nowrap;
   }
 
@@ -85,7 +122,7 @@
   .hero-in{position:relative;padding:44px 0 40px;text-align:center}
   .eyebrow{
     display:inline-flex;align-items:center;gap:9px;
-    color:var(--gold-deep);font-size:12.5px;font-weight:600;letter-spacing:.6px;
+    color:var(--gold-deep);font-size:0.7812rem;font-weight:600;letter-spacing:.6px;
     background:rgba(195,160,92,.12);border:1px solid rgba(195,160,92,.35);
     border-radius:999px;padding:6px 14px;margin:0 0 20px;
   }
@@ -93,9 +130,10 @@
   h1{
     margin:0 auto;max-width:15ch;
     font-weight:900;font-size:clamp(2rem,7.4vw,3.9rem);line-height:1.25;
-    color:var(--navy);letter-spacing:-.2px;
+    color:var(--heading);letter-spacing:-.2px;
   }
   h1 .gold{color:var(--gold-deep);white-space:nowrap}
+  h1 .nowrap{white-space:nowrap}
   .rule{
     width:74px;height:3px;border-radius:3px;margin:22px auto 20px;
     background:linear-gradient(90deg,var(--gold-soft),var(--gold),var(--gold-soft));
@@ -108,13 +146,13 @@
     display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0;padding:0;list-style:none;
   }
   .chips li{
-    font-size:12.5px;font-weight:600;color:var(--navy-soft);
+    font-size:0.7812rem;font-weight:600;color:var(--navy-soft);
     background:rgba(255,255,255,.72);border:1px solid var(--line);
     border-radius:999px;padding:6px 13px;
   }
   .cta{
     display:inline-flex;align-items:center;gap:9px;margin-top:26px;
-    background:var(--navy);color:#F8F4EA;font-weight:700;font-size:15px;
+    background:var(--navy);color:#F8F4EA;font-weight:700;font-size:0.9375rem;
     padding:13px 26px;border-radius:999px;
     box-shadow:0 12px 26px -14px rgba(8,23,36,.75);
     border:1px solid rgba(195,160,92,.5);
@@ -126,12 +164,12 @@
   .subjects{padding:44px 0 12px}
   .sec-head{text-align:center;margin-bottom:26px}
   .sec-kicker{
-    color:var(--gold-deep);font-size:12px;font-weight:700;letter-spacing:1.4px;margin:0 0 8px;
+    color:var(--gold-deep);font-size:0.75rem;font-weight:700;letter-spacing:1.4px;margin:0 0 8px;
   }
   h2{
-    margin:0;color:var(--navy);font-weight:900;font-size:clamp(1.4rem,5vw,2rem);line-height:1.4;
+    margin:0;color:var(--heading);font-weight:900;font-size:clamp(1.4rem,5vw,2rem);line-height:1.4;
   }
-  .sec-sub{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .sec-sub{margin:8px 0 0;color:var(--muted);font-size:0.875rem}
   .grid{
     display:grid;gap:16px;grid-template-columns:1fr;
   }
@@ -160,20 +198,20 @@
   }
   .icon svg{width:26px;height:26px;display:block}
   .num{
-    font-weight:700;font-size:13px;color:var(--gold-deep);
+    font-weight:700;font-size:0.8125rem;color:var(--gold-deep);
     letter-spacing:1px;font-variant-numeric:tabular-nums;
     border:1px solid rgba(195,160,92,.4);border-radius:8px;padding:2px 8px;background:rgba(195,160,92,.08);
   }
   .card h3{
-    margin:16px 0 4px;color:var(--navy);font-weight:800;
-    font-size:19.5px;line-height:1.5;
+    margin:16px 0 4px;color:var(--heading);font-weight:800;
+    font-size:1.2188rem;line-height:1.5;
   }
-  .card .tag{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .card .tag{margin:0;color:var(--muted);font-size:0.8438rem;line-height:1.7}
   .card-foot{
     margin-top:16px;padding-top:13px;border-top:1px solid var(--line);
     display:flex;align-items:center;justify-content:space-between;gap:10px;
   }
-  .card-foot span{font-size:13px;font-weight:700;color:var(--navy-soft)}
+  .card-foot span{font-size:0.8125rem;font-weight:700;color:var(--navy-soft)}
   .card-foot .arrow{
     width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
     background:rgba(195,160,92,.12);border:1px solid rgba(195,160,92,.35);
@@ -189,7 +227,7 @@
   }
   .foot-in{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-    gap:10px;padding:22px 0;font-size:12.5px;
+    gap:10px;padding:22px 0;font-size:0.7812rem;
   }
   .foot-in .name{color:#F4EFE4;font-weight:700}
   .foot-in .gold{color:var(--gold-soft)}
@@ -199,7 +237,7 @@
     position:fixed;inset-inline:16px;bottom:20px;z-index:50;
     max-width:420px;margin-inline:auto;
     background:var(--navy);color:#F6F1E6;border:1px solid rgba(195,160,92,.55);
-    border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:600;text-align:center;
+    border-radius:14px;padding:12px 16px;font-size:0.8438rem;font-weight:600;text-align:center;
     box-shadow:0 18px 40px -20px rgba(0,0,0,.7);
     opacity:0;transform:translateY(10px);pointer-events:none;
     transition:opacity .22s ease, transform .22s ease;
@@ -209,20 +247,20 @@
   @media (max-width:560px){
     .topbar-in{min-height:58px;gap:10px;padding-top:9px;padding-bottom:9px}
     .brand-mark{width:34px;height:34px;flex-basis:34px;border-radius:10px}
-    .brand-name{font-size:15px;letter-spacing:0}
-    .brand-name small{font-size:10.5px}
-    .topbar-year{font-size:11.5px;padding:4px 9px}
+    .brand-name{font-size:0.9375rem;letter-spacing:0}
+    .brand-name small{font-size:0.6562rem}
+    .topbar-year{font-size:0.7188rem;padding:4px 9px}
     .hero-in{padding:28px 0 26px}
-    .eyebrow{font-size:11.5px;padding:5px 11px;margin-bottom:15px}
+    .eyebrow{font-size:0.7188rem;padding:5px 11px;margin-bottom:15px}
     h1{font-size:clamp(1.75rem,8.1vw,2.1rem);line-height:1.3;max-width:13ch}
     .rule{margin:16px auto 14px}
-    .lede{font-size:14.5px;line-height:1.85}
+    .lede{font-size:0.9062rem;line-height:1.85}
     .chips{margin-top:18px;gap:7px}
-    .chips li{font-size:11.5px;padding:5px 11px}
-    .cta{margin-top:20px;padding:12px 22px;font-size:14.5px}
+    .chips li{font-size:0.7188rem;padding:5px 11px}
+    .cta{margin-top:20px;padding:12px 22px;font-size:0.9062rem}
     .subjects{padding:30px 0 10px}
     .sec-head{margin-bottom:18px}
-    .sec-sub{margin-top:5px;font-size:13px}
+    .sec-sub{margin-top:5px;font-size:0.8125rem}
   }
   @media (max-width:400px){ .brand-name small{display:none} }
 
@@ -257,7 +295,7 @@
   <div class="hero-pattern" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <p class="eyebrow"><span class="dot"></span> الفصل الدراسي الأول · كتب وزارة التربية والتعليم</p>
-    <h1>كل مواد <span class="gold">تانية إعدادي</span> في منصة واحدة</h1>
+    <h1>كل مواد <span class="gold">تانية إعدادي</span> <span class="nowrap">في منصة واحدة</span></h1>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">
       خمس مواد، وكل مادة لها كتابها وصفحتها الخاصة. اختار المادة اللي عايزها من تحت،
@@ -356,8 +394,8 @@
       </a>
 
       <!-- ===================== ٠٤ العلوم =====================
-           PLACEHOLDER: href للصفحة لسه مكان مؤقت. -->
-      <a class="card" href="#" data-subject="science" data-placeholder="science">
+           صفحة العلوم = منصة العلوم التفاعلية الأصلية (science.html). -->
+      <a class="card" href="science.html" data-subject="science">
         <div class="card-top">
           <span class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="#E7D3A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -431,5 +469,7 @@
     });
   })();
 </script>
+<script src="remote-nav.js" defer></script>
+<script src="platform.js" defer></script>
 </body>
 </html>
