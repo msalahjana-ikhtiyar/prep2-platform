@@ -1,7 +1,7 @@
 /* Service worker المنصة — نفس فكرة عامل الخدمة الأصلي، لكن بيخدم صفحتين
    (الواجهة وصفحة العلوم) وبيجيب الجديد من الشبكة الأول عشان المحتوى ما يقدمش. */
-const CACHE_NAME = 'prep2-platform-v2';
-const ASSETS = ['./', './index.html', './manifest-platform.json', './icon-platform.svg', './science/index.html', './science/manifest.json', './science/icon.svg'];
+const CACHE_NAME = 'prep2-platform-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
